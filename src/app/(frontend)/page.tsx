@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
 import './styles.css'
+import { Button } from "@/components/ui/button"
 
 export default async function HomePage() {
     const headers = await getHeaders()
@@ -27,9 +28,11 @@ export default async function HomePage() {
                         width={65}
                     />
                 </picture>
-                fdsfds
-                {!user && <h1>Welcome to your new project.</h1>}
-                {user && <h1>Welcome back, {user.email}</h1>}
+
+                <Button>Button</Button>
+
+                {!user && <h1 className="text-3xl font-bold underline text-amber-700">Welcome to your new project.</h1>}
+                {user && <h1 className="text-3xl font-bold underline text-amber-700">Welcome back, {user.email}</h1>}
                 <div className="links">
                     <a
                         className="admin"
