@@ -5,7 +5,6 @@ import React from 'react'
 import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
-import './styles.css'
 import { Button } from "@/components/ui/button"
 
 export default async function HomePage() {
