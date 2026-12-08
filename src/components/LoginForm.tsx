@@ -1,9 +1,18 @@
 'use client'
 
+import { cn } from 'cn'
+
+import { AlertCircleIcon } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { Alert, AlertTitle } from '@/components/ui/alert'
 
-export function LoginForm() {
+export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
     const router = useRouter()
     const [error, setError] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -46,50 +55,57 @@ export function LoginForm() {
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div>
-                    <label htmlFor="email" className="mb-1 block text-sm font-medium">
-                        Email
-                    </label>
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        className="w-full rounded-md border px-3 py-2"
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="password" className="mb-1 block text-sm font-medium">
-                        Password
-                    </label>
-                    <input
-                        id="password"
-                        name="password"
-                        type="password"
-                        autoComplete="current-password"
-                        required
-                        className="w-full rounded-md border px-3 py-2"
-                    />
-                </div>
-
-                {error && (
-                    <p role="alert" className="text-sm text-destructive">
-                        {error}
-                    </p>
-                )}
-
-                <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
-                >
-                    {isSubmitting ? 'Signing in…' : 'Sign in'}
-                </button>
-            </form>
+        <div className={cn('flex flex-col gap-6', className)} {...props}>
+            {error && (
+                <Alert variant="destructive">
+                    <AlertCircleIcon />
+                    <AlertTitle>{error}</AlertTitle>
+                </Alert>
+            )}
+            <Card>
+                <CardHeader>
+                    <CardTitle>Login to your account</CardTitle>
+                    <CardDescription>
+                        Enter your email below to login to your account
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form onSubmit={handleSubmit}>
+                        <FieldGroup>
+                            <Field>
+                                <FieldLabel htmlFor="email">Email</FieldLabel>
+                                <Input
+                                    name="email"
+                                    id="email"
+                                    type="email"
+                                    placeholder="m@example.com"
+                                    required
+                                />
+                            </Field>
+                            <Field>
+                                <div className="flex items-center">
+                                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                                    <a
+                                        href="#"
+                                        className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                                    >
+                                        Forgot your password?
+                                    </a>
+                                </div>
+                                <Input name="password" id="password" type="password" required />
+                            </Field>
+                            <Field>
+                                <Button type="submit" disabled={isSubmitting}>
+                                    {isSubmitting ? 'Signing in…' : 'Sign in'}
+                                </Button>
+                                <FieldDescription className="text-center">
+                                    Don&apos;t have an account? <a href="#">Sign up</a>
+                                </FieldDescription>
+                            </Field>
+                        </FieldGroup>
+                    </form>
+                </CardContent>
+            </Card>
         </div>
     )
 }
