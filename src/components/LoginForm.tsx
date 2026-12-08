@@ -28,7 +28,11 @@ export function LoginForm() {
             const result = await response.json()
 
             if (!response.ok) {
-                setError(result.errors?.[0]?.message ?? result.message ?? 'Login failed. Check your email and password.')
+                setError(
+                    result.errors?.[0]?.message ??
+                        result.message ??
+                        'Login failed. Check your email and password.',
+                )
                 return
             }
 
@@ -45,7 +49,9 @@ export function LoginForm() {
         <div>
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div>
-                    <label htmlFor="email" className="mb-1 block text-sm font-medium">Email</label>
+                    <label htmlFor="email" className="mb-1 block text-sm font-medium">
+                        Email
+                    </label>
                     <input
                         id="email"
                         name="email"
@@ -57,7 +63,9 @@ export function LoginForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="password" className="mb-1 block text-sm font-medium">Password</label>
+                    <label htmlFor="password" className="mb-1 block text-sm font-medium">
+                        Password
+                    </label>
                     <input
                         id="password"
                         name="password"
@@ -68,7 +76,11 @@ export function LoginForm() {
                     />
                 </div>
 
-                {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {error}
+                    </p>
+                )}
 
                 <button
                     type="submit"

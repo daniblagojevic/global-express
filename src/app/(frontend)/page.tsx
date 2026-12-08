@@ -15,7 +15,7 @@ export default async function LoginPage() {
     if (user) {
         redirect('/account')
     }
-    
+
     return (
         <main>
             <section>
@@ -25,7 +25,7 @@ export default async function LoginPage() {
             <section>
                 <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
                     <div className="w-full max-w-sm">
-                        <LoginForm2/>
+                        <LoginForm2 />
                     </div>
                 </div>
             </section>

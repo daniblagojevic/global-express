@@ -31,9 +31,7 @@ export default async function AccountPage() {
                     Signed in as <span className="font-medium text-foreground">{user.email}</span>
                 </p>
                 <form action={handleLogout} className="mt-6">
-                    <Button type="submit">
-                        Log out
-                    </Button>
+                    <Button type="submit">Log out</Button>
                 </form>
             </section>
         </main>
