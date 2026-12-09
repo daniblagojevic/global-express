@@ -152,7 +152,6 @@ type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
         firstName: string
         lastName: string
         email: string
-        avatar: string
     }
 }
 

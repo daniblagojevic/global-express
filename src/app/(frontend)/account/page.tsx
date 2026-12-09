@@ -35,7 +35,6 @@ export default async function Page() {
                     email: user.email,
                     firstName: user.firstName,
                     lastName: user.lastName,
-                    avatar: '',
                 }}
             />
             <SidebarInset>

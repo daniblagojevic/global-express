@@ -34,7 +34,6 @@ export function NavUser({
         firstName: string
         lastName: string
         email: string
-        avatar: string
     }
 }) {
     const { isMobile } = useSidebar()
@@ -50,13 +49,6 @@ export function NavUser({
                     <DropdownMenuTrigger
                         render={<SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />}
                     >
-                        <Avatar>
-                            <AvatarImage
-                                src={user.avatar}
-                                alt={user.firstName + '' + user.lastName}
-                            />
-                            <AvatarFallback>CN</AvatarFallback>
-                        </Avatar>
                         <div className="grid flex-1 text-left text-sm leading-tight">
                             <span className="truncate font-medium">
                                 {user.firstName} {user.lastName}
@@ -74,13 +66,6 @@ export function NavUser({
                         <DropdownMenuGroup>
                             <DropdownMenuLabel className="p-0 font-normal">
                                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                                    <Avatar>
-                                        <AvatarImage
-                                            src={user.avatar}
-                                            alt={user.firstName + '' + user.lastName}
-                                        />
-                                        <AvatarFallback>CN</AvatarFallback>
-                                    </Avatar>
                                     <div className="grid flex-1 text-left text-sm leading-tight">
                                         <span className="truncate font-medium">
                                             {user.firstName} {user.lastName}
