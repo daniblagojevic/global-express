@@ -1,5 +1,7 @@
 'use client'
 
+import { logoutAction } from '@/actions/auth'
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
     DropdownMenu,
@@ -36,6 +38,11 @@ export function NavUser({
     }
 }) {
     const { isMobile } = useSidebar()
+
+    const handleLogout = async () => {
+        await logoutAction()
+    }
+
     return (
         <SidebarMenu>
             <SidebarMenuItem>
@@ -90,7 +97,7 @@ export function NavUser({
                                 Account
                             </DropdownMenuItem>
                         </DropdownMenuGroup>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={handleLogout}>
                             <LogOutIcon />
                             Log out
                         </DropdownMenuItem>

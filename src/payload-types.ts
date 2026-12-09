@@ -123,8 +123,8 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
-  firstName?: string | null;
-  lastName?: string | null;
+  firstName: string;
+  lastName: string;
   updatedAt: string;
   createdAt: string;
   email: string;

@@ -28,20 +28,13 @@ export default async function Page() {
         redirect('/')
     }
 
-    async function handleLogout() {
-        'use server'
-
-        await logout({ config })
-        redirect('/')
-    }
-
     return (
         <SidebarProvider>
             <AppSidebar
                 user={{
                     email: user.email,
-                    firstName: user.firstName ?? '',
-                    lastName: user.lastName ?? '',
+                    firstName: user.firstName,
+                    lastName: user.lastName,
                     avatar: '',
                 }}
             />
@@ -68,11 +61,7 @@ export default async function Page() {
                 </header>
                 <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
                     <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                        <div className="aspect-video rounded-xl bg-muted/50 p-12">
-                            <form action={handleLogout} className="">
-                                <Button type="submit">Log out</Button>
-                            </form>
-                        </div>
+                        <div className="aspect-video rounded-xl bg-muted/50" />
                         <div className="aspect-video rounded-xl bg-muted/50" />
                         <div className="aspect-video rounded-xl bg-muted/50" />
                     </div>
