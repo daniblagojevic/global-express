@@ -15,5 +15,11 @@ export const Organizations: CollectionConfig = {
             name: 'taxId',
             type: 'text',
         },
+        {
+            name: 'users',
+            type: 'join',
+            collection: 'users',
+            on: 'organization',
+        },
     ],
 }

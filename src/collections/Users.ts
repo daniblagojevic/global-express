@@ -17,5 +17,12 @@ export const Users: CollectionConfig = {
             type: 'text',
             required: true,
         },
+        {
+            name: 'organization',
+            type: 'relationship',
+            relationTo: 'organizations',
+            hasMany: false,
+            index: true,
+        },
     ],
 }
