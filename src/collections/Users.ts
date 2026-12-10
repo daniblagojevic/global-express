@@ -18,11 +18,29 @@ export const Users: CollectionConfig = {
             required: true,
         },
         {
+            name: 'role',
+            type: 'select',
+            required: true,
+            defaultValue: 'member',
+            saveToJWT: true,
+            options: [
+                { label: 'Admin', value: 'admin' },
+                { label: 'Manager', value: 'manager' },
+                { label: 'Member', value: 'member' },
+            ],
+            admin: {
+                //position: 'sidebar',
+            },
+        },
+        {
             name: 'organization',
             type: 'relationship',
             relationTo: 'organizations',
             hasMany: false,
             index: true,
+            admin: {
+                condition: (_data, siblingData) => siblingData?.role === 'member',
+            },
         },
     ],
 }
