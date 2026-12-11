@@ -5,6 +5,23 @@ export const Users: CollectionConfig = {
     admin: {
         useAsTitle: 'email',
     },
+    access: {
+        admin: ({ req }) => {
+            return req.user?.role === 'admin' || req.user?.role === 'manager'
+        },
+        read: ({ req }) => {
+            return req.user?.role === 'admin' || req.user?.role === 'manager'
+        },
+        create: ({ req }) => {
+            return req.user?.role === 'admin'
+        },
+        update: ({ req }) => {
+            return req.user?.role === 'admin'
+        },
+        delete: ({ req }) => {
+            return req.user?.role === 'admin'
+        },
+    },
     auth: true,
     fields: [
         {

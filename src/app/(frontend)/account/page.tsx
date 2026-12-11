@@ -28,6 +28,19 @@ export default async function Page() {
         redirect('/')
     }
 
+    const organizationId =
+        typeof user.organization === 'number' ? user.organization : user.organization?.id
+
+    const organization = organizationId
+        ? await payload.findByID({
+              collection: 'organizations',
+              id: organizationId,
+              depth: 0,
+              overrideAccess: false,
+              user,
+          })
+        : null
+
     return (
         <SidebarProvider>
             <AppSidebar
@@ -60,7 +73,29 @@ export default async function Page() {
                 </header>
                 <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
                     <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                        <div className="aspect-video rounded-xl bg-muted/50" />
+                        <div className="aspect-video rounded-xl bg-muted/50">
+                            <div className="rounded-xl bg-muted/50 p-6">
+                                <h2 className="mb-4 text-lg font-semibold">Organisation</h2>
+                                {organization ? (
+                                    <dl className="space-y-2">
+                                        <div>
+                                            <dt className="text-sm text-muted-foreground">Name</dt>
+                                            <dd>{organization.name}</dd>
+                                        </div>
+                                        {organization.taxId && (
+                                            <div>
+                                                <dt className="text-sm text-muted-foreground">
+                                                    Tax ID
+                                                </dt>
+                                                <dd>{organization.taxId}</dd>
+                                            </div>
+                                        )}
+                                    </dl>
+                                ) : (
+                                    <p>No organisation is assigned to your account.</p>
+                                )}
+                            </div>
+                        </div>
                         <div className="aspect-video rounded-xl bg-muted/50" />
                         <div className="aspect-video rounded-xl bg-muted/50" />
                     </div>
