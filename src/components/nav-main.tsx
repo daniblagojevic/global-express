@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
     SidebarGroup,
@@ -30,44 +32,16 @@ export function NavMain({
 }) {
     return (
         <SidebarGroup>
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
             <SidebarMenu>
                 {items.map((item) => (
-                    <Collapsible
+                    <SidebarMenuButton
                         key={item.title}
-                        defaultOpen={item.isActive}
-                        render={<SidebarMenuItem />}
+                        tooltip={item.title}
+                        render={<Link href={item.url} />}
                     >
-                        <SidebarMenuButton tooltip={item.title} render={<a href={item.url} />}>
-                            {item.icon}
-                            <span>{item.title}</span>
-                        </SidebarMenuButton>
-                        {item.items?.length ? (
-                            <>
-                                <CollapsibleTrigger
-                                    render={
-                                        <SidebarMenuAction className="aria-expanded:rotate-90" />
-                                    }
-                                >
-                                    <ChevronRightIcon />
-                                    <span className="sr-only">Toggle</span>
-                                </CollapsibleTrigger>
-                                <CollapsibleContent>
-                                    <SidebarMenuSub>
-                                        {item.items?.map((subItem) => (
-                                            <SidebarMenuSubItem key={subItem.title}>
-                                                <SidebarMenuSubButton
-                                                    render={<a href={subItem.url} />}
-                                                >
-                                                    <span>{subItem.title}</span>
-                                                </SidebarMenuSubButton>
-                                            </SidebarMenuSubItem>
-                                        ))}
-                                    </SidebarMenuSub>
-                                </CollapsibleContent>
-                            </>
-                        ) : null}
-                    </Collapsible>
+                        {item.icon}
+                        <span>{item.title}</span>
+                    </SidebarMenuButton>
                 ))}
             </SidebarMenu>
         </SidebarGroup>

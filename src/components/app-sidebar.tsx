@@ -2,6 +2,8 @@
 
 import * as React from 'react'
 
+import Link from 'next/link'
+
 import { NavMain } from '@/components/nav-main'
 import { NavProjects } from '@/components/nav-projects'
 import { NavSecondary } from '@/components/nav-secondary'
@@ -31,118 +33,29 @@ import {
 const data = {
     navMain: [
         {
-            title: 'Playground',
-            url: '#',
+            title: 'New order',
+            url: '/account/new-order',
             icon: <TerminalSquareIcon />,
-            isActive: true,
-            items: [
-                {
-                    title: 'History',
-                    url: '#',
-                },
-                {
-                    title: 'Starred',
-                    url: '#',
-                },
-                {
-                    title: 'Settings',
-                    url: '#',
-                },
-            ],
         },
         {
-            title: 'Models',
-            url: '#',
+            title: 'Orders',
+            url: '/account/orders',
             icon: <BotIcon />,
-            items: [
-                {
-                    title: 'Genesis',
-                    url: '#',
-                },
-                {
-                    title: 'Explorer',
-                    url: '#',
-                },
-                {
-                    title: 'Quantum',
-                    url: '#',
-                },
-            ],
         },
         {
-            title: 'Documentation',
+            title: 'Tracking',
             url: '#',
             icon: <BookOpenIcon />,
-            items: [
-                {
-                    title: 'Introduction',
-                    url: '#',
-                },
-                {
-                    title: 'Get Started',
-                    url: '#',
-                },
-                {
-                    title: 'Tutorials',
-                    url: '#',
-                },
-                {
-                    title: 'Changelog',
-                    url: '#',
-                },
-            ],
+        },
+        {
+            title: 'Addresses',
+            url: '#',
+            icon: <BookOpenIcon />,
         },
         {
             title: 'Settings',
             url: '#',
             icon: <Settings2Icon />,
-            items: [
-                {
-                    title: 'General',
-                    url: '#',
-                },
-                {
-                    title: 'Team',
-                    url: '#',
-                },
-                {
-                    title: 'Billing',
-                    url: '#',
-                },
-                {
-                    title: 'Limits',
-                    url: '#',
-                },
-            ],
-        },
-    ],
-    navSecondary: [
-        {
-            title: 'Support',
-            url: '#',
-            icon: <LifeBuoyIcon />,
-        },
-        {
-            title: 'Feedback',
-            url: '#',
-            icon: <SendIcon />,
-        },
-    ],
-    projects: [
-        {
-            name: 'Design Engineering',
-            url: '#',
-            icon: <FrameIcon />,
-        },
-        {
-            name: 'Sales & Marketing',
-            url: '#',
-            icon: <PieChartIcon />,
-        },
-        {
-            name: 'Travel',
-            url: '#',
-            icon: <MapIcon />,
         },
     ],
 }
@@ -153,21 +66,26 @@ type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
         lastName: string
         email: string
     }
+    organization: {
+        name: string
+    } | null
 }
 
-export function AppSidebar({ user, ...props }: AppSidebarProps) {
+export function AppSidebar({ user, organization, ...props }: AppSidebarProps) {
     return (
         <Sidebar variant="inset" {...props}>
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" render={<a href="#" />}>
-                            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                        <SidebarMenuButton size="lg" render={<Link href="/account" />}>
+                            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-[#e30712] text-sidebar-primary-foreground">
                                 <TerminalIcon className="size-4" />
                             </div>
                             <div className="grid flex-1 text-left text-sm leading-tight">
-                                <span className="truncate font-medium">Acme Inc</span>
-                                <span className="truncate text-xs">Enterprise</span>
+                                <span className="truncate font-medium">Global Express</span>
+                                {organization != null ? (
+                                    <span className="truncate text-xs">{organization.name}</span>
+                                ) : null}
                             </div>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -175,8 +93,6 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
             </SidebarHeader>
             <SidebarContent>
                 <NavMain items={data.navMain} />
-                <NavProjects projects={data.projects} />
-                <NavSecondary items={data.navSecondary} className="mt-auto" />
             </SidebarContent>
             <SidebarFooter>
                 <NavUser user={user} />
