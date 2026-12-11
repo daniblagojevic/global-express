@@ -11,7 +11,7 @@ export const Organizations: CollectionConfig = {
                 return true
             }
 
-            if (user.role === 'member' && user.organization) {
+            if (user.role === 'customer' && user.organization) {
                 const orgId =
                     typeof user.organization === 'object' ? user.organization.id : user.organization
 
