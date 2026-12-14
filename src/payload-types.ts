@@ -196,6 +196,69 @@ export interface Media {
  */
 export interface Order {
   id: number;
+  shippingDetails: {
+    firstName: string;
+    lastName: string;
+    company?: string | null;
+    email: string;
+    phone: string;
+    address1: string;
+    address2?: string | null;
+    city: string;
+    postcode: string;
+    region?: string | null;
+    country: string;
+  };
+  billingDetails: {
+    firstName: string;
+    lastName: string;
+    company?: string | null;
+    email: string;
+    phone: string;
+    address1: string;
+    address2?: string | null;
+    city: string;
+    postcode: string;
+    region?: string | null;
+    country: string;
+  };
+  pickupDetails: {
+    firstName: string;
+    lastName: string;
+    company?: string | null;
+    email: string;
+    phone: string;
+    address1: string;
+    address2?: string | null;
+    city: string;
+    postcode: string;
+    region?: string | null;
+    country: string;
+  };
+  status: 'draft' | 'submitted' | 'confirmed' | 'in_transit' | 'delivered' | 'cancelled';
+  shipmentType: 'document' | 'package' | 'palette';
+  pickupDate: string;
+  items?:
+    | {
+        quantity: number;
+        weight: number;
+        length: number;
+        width: number;
+        height: number;
+        price?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  fees?:
+    | {
+        code: 'insurance' | 'dangerous_goods' | 'liftgate';
+        label?: string | null;
+        price?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  user: number | User;
+  organization: number | Organization;
   updatedAt: string;
   createdAt: string;
 }
@@ -342,6 +405,75 @@ export interface OrganizationsSelect<T extends boolean = true> {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
+  shippingDetails?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        company?: T;
+        email?: T;
+        phone?: T;
+        address1?: T;
+        address2?: T;
+        city?: T;
+        postcode?: T;
+        region?: T;
+        country?: T;
+      };
+  billingDetails?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        company?: T;
+        email?: T;
+        phone?: T;
+        address1?: T;
+        address2?: T;
+        city?: T;
+        postcode?: T;
+        region?: T;
+        country?: T;
+      };
+  pickupDetails?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        company?: T;
+        email?: T;
+        phone?: T;
+        address1?: T;
+        address2?: T;
+        city?: T;
+        postcode?: T;
+        region?: T;
+        country?: T;
+      };
+  status?: T;
+  shipmentType?: T;
+  pickupDate?: T;
+  items?:
+    | T
+    | {
+        quantity?: T;
+        weight?: T;
+        length?: T;
+        width?: T;
+        height?: T;
+        price?: T;
+        id?: T;
+      };
+  fees?:
+    | T
+    | {
+        code?: T;
+        label?: T;
+        price?: T;
+        id?: T;
+      };
+  user?: T;
+  organization?: T;
   updatedAt?: T;
   createdAt?: T;
 }
