@@ -4,7 +4,6 @@ const addressFields = (): Field[] => [
     { name: 'firstName', type: 'text', required: true },
     { name: 'lastName', type: 'text', required: true },
     { name: 'company', type: 'text' },
-    { name: 'email', type: 'email', required: true },
     { name: 'phone', type: 'text', required: true },
     { name: 'address1', type: 'text', required: true },
     { name: 'address2', type: 'text' },
@@ -18,21 +17,15 @@ export const Orders: CollectionConfig = {
     slug: 'orders',
     fields: [
         {
-            name: 'shippingDetails',
+            name: 'shippingAddress',
             type: 'group',
-            label: 'Shipping details',
+            label: 'Shipping address',
             fields: addressFields(),
         },
         {
-            name: 'billingDetails',
+            name: 'pickupAddress',
             type: 'group',
-            label: 'Billing details',
-            fields: addressFields(),
-        },
-        {
-            name: 'pickupDetails',
-            type: 'group',
-            label: 'Pickup details',
+            label: 'Pickup address',
             fields: addressFields(),
         },
         {

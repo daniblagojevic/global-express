@@ -1,4 +1,17 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
+
+const addressFields = (): Field[] => [
+    { name: 'firstName', type: 'text', required: true },
+    { name: 'lastName', type: 'text', required: true },
+    { name: 'email', type: 'email', required: true },
+    { name: 'phone', type: 'text', required: true },
+    { name: 'address1', type: 'text', required: true },
+    { name: 'address2', type: 'text' },
+    { name: 'city', type: 'text', required: true },
+    { name: 'postcode', type: 'text', required: true },
+    { name: 'region', type: 'text' },
+    { name: 'country', type: 'text', required: true },
+]
 
 export const Users: CollectionConfig = {
     slug: 'users',
@@ -25,14 +38,10 @@ export const Users: CollectionConfig = {
     auth: true,
     fields: [
         {
-            name: 'firstName',
-            type: 'text',
-            required: true,
-        },
-        {
-            name: 'lastName',
-            type: 'text',
-            required: true,
+            name: 'billingAddress',
+            type: 'group',
+            label: 'Billing address',
+            fields: addressFields(),
         },
         {
             name: 'role',

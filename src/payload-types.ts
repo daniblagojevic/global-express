@@ -131,8 +131,18 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
-  firstName: string;
-  lastName: string;
+  billingAddress: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    address1: string;
+    address2?: string | null;
+    city: string;
+    postcode: string;
+    region?: string | null;
+    country: string;
+  };
   role: 'admin' | 'manager' | 'customer';
   organization?: (number | null) | Organization;
   updatedAt: string;
@@ -196,11 +206,10 @@ export interface Media {
  */
 export interface Order {
   id: number;
-  shippingDetails: {
+  shippingAddress: {
     firstName: string;
     lastName: string;
     company?: string | null;
-    email: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -209,24 +218,10 @@ export interface Order {
     region?: string | null;
     country: string;
   };
-  billingDetails: {
+  pickupAddress: {
     firstName: string;
     lastName: string;
     company?: string | null;
-    email: string;
-    phone: string;
-    address1: string;
-    address2?: string | null;
-    city: string;
-    postcode: string;
-    region?: string | null;
-    country: string;
-  };
-  pickupDetails: {
-    firstName: string;
-    lastName: string;
-    company?: string | null;
-    email: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -349,8 +344,20 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  firstName?: T;
-  lastName?: T;
+  billingAddress?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        email?: T;
+        phone?: T;
+        address1?: T;
+        address2?: T;
+        city?: T;
+        postcode?: T;
+        region?: T;
+        country?: T;
+      };
   role?: T;
   organization?: T;
   updatedAt?: T;
@@ -405,13 +412,12 @@ export interface OrganizationsSelect<T extends boolean = true> {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
-  shippingDetails?:
+  shippingAddress?:
     | T
     | {
         firstName?: T;
         lastName?: T;
         company?: T;
-        email?: T;
         phone?: T;
         address1?: T;
         address2?: T;
@@ -420,28 +426,12 @@ export interface OrdersSelect<T extends boolean = true> {
         region?: T;
         country?: T;
       };
-  billingDetails?:
+  pickupAddress?:
     | T
     | {
         firstName?: T;
         lastName?: T;
         company?: T;
-        email?: T;
-        phone?: T;
-        address1?: T;
-        address2?: T;
-        city?: T;
-        postcode?: T;
-        region?: T;
-        country?: T;
-      };
-  pickupDetails?:
-    | T
-    | {
-        firstName?: T;
-        lastName?: T;
-        company?: T;
-        email?: T;
         phone?: T;
         address1?: T;
         address2?: T;
