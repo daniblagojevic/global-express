@@ -2,19 +2,12 @@
 
 import Link from 'next/link'
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
     SidebarGroup,
-    SidebarGroupLabel,
     SidebarMenu,
-    SidebarMenuAction,
     SidebarMenuButton,
     SidebarMenuItem,
-    SidebarMenuSub,
-    SidebarMenuSubButton,
-    SidebarMenuSubItem,
 } from '@/components/ui/sidebar'
-import { ChevronRightIcon } from 'lucide-react'
 
 export function NavMain({
     items,
@@ -34,14 +27,12 @@ export function NavMain({
         <SidebarGroup>
             <SidebarMenu>
                 {items.map((item) => (
-                    <SidebarMenuButton
-                        key={item.title}
-                        tooltip={item.title}
-                        render={<Link href={item.url} />}
-                    >
-                        {item.icon}
-                        <span>{item.title}</span>
-                    </SidebarMenuButton>
+                    <SidebarMenuItem key={item.title}>
+                        <SidebarMenuButton render={<Link href={item.url} />}>
+                            {item.icon}
+                            <span>{item.title}</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
                 ))}
             </SidebarMenu>
         </SidebarGroup>

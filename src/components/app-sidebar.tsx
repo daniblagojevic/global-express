@@ -28,6 +28,9 @@ import {
     PieChartIcon,
     MapIcon,
     TerminalIcon,
+    Send,
+    LifeBuoy,
+    IdCardLanyard,
 } from 'lucide-react'
 
 const data = {
@@ -56,6 +59,18 @@ const data = {
             title: 'Settings',
             url: '#',
             icon: <Settings2Icon />,
+        },
+    ],
+    navSecondary: [
+        {
+            title: 'Support',
+            url: '#',
+            icon: <LifeBuoyIcon />,
+        },
+        {
+            title: 'Card',
+            url: '#',
+            icon: <IdCardLanyard />,
         },
     ],
 }
@@ -93,6 +108,7 @@ export function AppSidebar({ user, organization, ...props }: AppSidebarProps) {
             </SidebarHeader>
             <SidebarContent>
                 <NavMain items={data.navMain} />
+                <NavSecondary items={data.navSecondary} className="mt-auto" />
             </SidebarContent>
             <SidebarFooter>
                 <NavUser user={user} />
