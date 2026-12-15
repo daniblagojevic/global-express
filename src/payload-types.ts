@@ -209,6 +209,7 @@ export interface Order {
     firstName: string;
     lastName: string;
     company?: string | null;
+    email: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -221,6 +222,7 @@ export interface Order {
     firstName: string;
     lastName: string;
     company?: string | null;
+    email: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -416,6 +418,7 @@ export interface OrdersSelect<T extends boolean = true> {
         firstName?: T;
         lastName?: T;
         company?: T;
+        email?: T;
         phone?: T;
         address1?: T;
         address2?: T;
@@ -430,6 +433,7 @@ export interface OrdersSelect<T extends boolean = true> {
         firstName?: T;
         lastName?: T;
         company?: T;
+        email?: T;
         phone?: T;
         address1?: T;
         address2?: T;
