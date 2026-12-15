@@ -67,10 +67,12 @@ export function FormPackages() {
                                         )
                                     },
                                 )}
+
                                 <Button
                                     type="button"
                                     className="mt-auto"
                                     variant="outline"
+                                    disabled={fields.length === 1}
                                     onClick={() => remove(index)}
                                 >
                                     Remove
