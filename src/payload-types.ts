@@ -134,7 +134,6 @@ export interface User {
   billingAddress: {
     firstName: string;
     lastName: string;
-    email: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -349,7 +348,6 @@ export interface UsersSelect<T extends boolean = true> {
     | {
         firstName?: T;
         lastName?: T;
-        email?: T;
         phone?: T;
         address1?: T;
         address2?: T;

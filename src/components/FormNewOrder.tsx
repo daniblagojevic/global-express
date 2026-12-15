@@ -1,0 +1,84 @@
+'use client'
+
+import { FormShipping } from '@/components/FormShipping'
+import { FormPickup } from '@/components/FormPickup'
+
+import { Button } from '@/components/ui/button'
+import { Save, PackageCheck } from 'lucide-react'
+
+import { FormProvider, useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+
+import { orderSchema, type FormOrderData } from '@/lib/schemas/order'
+
+import type { User } from '@/payload-types'
+import { Card, CardHeader, CardTitle } from '@/components/ui/card'
+import { FormShipment } from '@/components/FormShipment'
+
+interface FormNewOrderProps {
+    user: Pick<User, 'email' | 'billingAddress'>
+}
+
+export function FormNewOrder({ user }: FormNewOrderProps) {
+    const address = user.billingAddress
+
+    const form = useForm<FormOrderData>({
+        resolver: zodResolver(orderSchema),
+        defaultValues: {
+            shippingAddress: {
+                firstName: '',
+                lastName: '',
+                company: '',
+                phone: '',
+                address1: '',
+                address2: '',
+                city: '',
+                postcode: '',
+                region: '',
+                country: '',
+            },
+            pickupAddress: {
+                firstName: address.firstName,
+                lastName: address.lastName,
+                phone: address.phone,
+                company: '',
+                address1: address.address1,
+                address2: address.address2 ?? '',
+                city: address.city,
+                postcode: address.postcode,
+                region: address.region ?? '',
+                country: address.country,
+            },
+        },
+    })
+
+    return (
+        <>
+            <FormProvider {...form}>
+                <form
+                    onSubmit={form.handleSubmit(
+                        (data) => console.log(data),
+                        //(errors) => console.error('Validation errors:', errors),
+                    )}
+                >
+                    <h2 className="mb-4 text-lg font-semibold">New order</h2>
+                    <div className="grid grid-cols-2 gap-4">
+                        <FormShipping />
+                        <FormPickup />
+                        <FormShipment />
+                    </div>
+                    <div className="flex justify-center gap-2 mt-12">
+                        <Button variant="outline">
+                            <Save />
+                            Save for later
+                        </Button>
+                        <Button type="submit">
+                            <PackageCheck />
+                            Proceed to service selection
+                        </Button>
+                    </div>
+                </form>
+            </FormProvider>
+        </>
+    )
+}
