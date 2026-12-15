@@ -2,6 +2,8 @@
 
 import { FormShipping } from '@/components/FormShipping'
 import { FormPickup } from '@/components/FormPickup'
+import { FormShipment } from '@/components/FormShipment'
+import { FormPackages } from '@/components/FormPackages'
 
 import { Button } from '@/components/ui/button'
 import { Save, PackageCheck } from 'lucide-react'
@@ -12,8 +14,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { orderSchema, type FormOrderData } from '@/lib/schemas/order'
 
 import type { User } from '@/payload-types'
-import { Card, CardHeader, CardTitle } from '@/components/ui/card'
-import { FormShipment } from '@/components/FormShipment'
 
 interface FormNewOrderProps {
     user: Pick<User, 'email' | 'billingAddress'>
@@ -51,6 +51,15 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
                 region: address.region ?? '',
                 country: address.country,
             },
+            items: [
+                {
+                    quantity: 1,
+                    weight: 1,
+                    length: 1,
+                    width: 1,
+                    height: 1,
+                },
+            ],
         },
     })
 
@@ -68,6 +77,7 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
                         <FormShipping />
                         <FormPickup />
                         <FormShipment />
+                        <FormPackages />
                     </div>
                     <div className="flex justify-center gap-2 mt-12">
                         <Button variant="outline">

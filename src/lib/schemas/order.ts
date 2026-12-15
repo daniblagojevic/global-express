@@ -33,6 +33,17 @@ export const orderSchema = z.object({
     pickupAddress: pickupSchema,
     shipmentType: z.enum(['document', 'package', 'palette']),
     pickupDate: z.string().min(1, 'Choose a pickup date.'),
+    items: z
+        .array(
+            z.object({
+                quantity: z.number().int().min(1),
+                weight: z.number().min(0.01),
+                length: z.number().min(0.01),
+                width: z.number().min(0.01),
+                height: z.number().min(0.01),
+            }),
+        )
+        .min(1, 'Add at least one package.'),
 })
 
 export type FormOrderData = z.infer<typeof orderSchema>
