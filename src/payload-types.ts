@@ -131,9 +131,9 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  firstName: string;
+  lastName: string;
   billingAddress: {
-    firstName: string;
-    lastName: string;
     phone: string;
     address1: string;
     address2?: string | null;
@@ -343,11 +343,11 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  firstName?: T;
+  lastName?: T;
   billingAddress?:
     | T
     | {
-        firstName?: T;
-        lastName?: T;
         phone?: T;
         address1?: T;
         address2?: T;

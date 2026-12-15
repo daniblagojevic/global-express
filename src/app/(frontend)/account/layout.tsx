@@ -52,8 +52,8 @@ export default async function AccountLayout(props: { children: React.ReactNode }
             <AppSidebar
                 user={{
                     email: user.email,
-                    firstName: user.billingAddress.firstName,
-                    lastName: user.billingAddress.lastName,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
                 }}
                 organization={
                     organization

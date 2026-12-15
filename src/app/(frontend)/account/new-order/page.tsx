@@ -18,6 +18,8 @@ export default async function Page() {
             <FormNewOrder
                 user={{
                     email: user.email,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
                     billingAddress: user.billingAddress,
                 }}
             />

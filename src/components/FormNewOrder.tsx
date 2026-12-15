@@ -16,7 +16,7 @@ import { orderSchema, type FormOrderData } from '@/lib/schemas/order'
 import type { User } from '@/payload-types'
 
 interface FormNewOrderProps {
-    user: Pick<User, 'email' | 'billingAddress'>
+    user: Pick<User, 'email' | 'firstName' | 'lastName' | 'billingAddress'>
 }
 
 export function FormNewOrder({ user }: FormNewOrderProps) {
@@ -39,8 +39,8 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
                 country: '',
             },
             pickupAddress: {
-                firstName: address.firstName,
-                lastName: address.lastName,
+                firstName: user.firstName,
+                lastName: user.lastName,
                 company: '',
                 email: user.email,
                 phone: address.phone,
