@@ -29,6 +29,7 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
                 firstName: '',
                 lastName: '',
                 company: '',
+                email: '',
                 phone: '',
                 address1: '',
                 address2: '',
@@ -40,8 +41,9 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
             pickupAddress: {
                 firstName: address.firstName,
                 lastName: address.lastName,
-                phone: address.phone,
                 company: '',
+                email: user.email,
+                phone: address.phone,
                 address1: address.address1,
                 address2: address.address2 ?? '',
                 city: address.city,
