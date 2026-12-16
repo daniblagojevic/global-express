@@ -254,7 +254,7 @@ export interface Order {
       }[]
     | null;
   user: number | User;
-  organization: number | Organization;
+  organization?: (number | null) | Organization;
   updatedAt: string;
   createdAt: string;
 }

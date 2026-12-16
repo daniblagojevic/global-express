@@ -149,7 +149,7 @@ export const Orders: CollectionConfig = {
             name: 'organization',
             type: 'relationship',
             relationTo: 'organizations',
-            required: true,
+            required: false,
             admin: {
                 position: 'sidebar',
             },
