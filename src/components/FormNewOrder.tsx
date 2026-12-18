@@ -24,7 +24,6 @@ interface FormNewOrderProps {
 
 export function FormNewOrder({ user }: FormNewOrderProps) {
     const address = user.billingAddress
-    const [submitAction, setSubmitAction] = useState<'save' | 'proceed'>('save')
 
     const router = useRouter()
 
@@ -73,11 +72,6 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
         try {
             const order = await saveOrderDraft(data)
 
-            if (submitAction === 'save') {
-                router.push('/account/orders')
-                return
-            }
-
             // TODO: Replace this when you have the service-selection route
             console.log('Created order:', order)
         } catch (error) {
@@ -97,22 +91,7 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
                         <FormPackages />
                     </div>
                     <div className="flex justify-center gap-2 mt-12">
-                        <Button
-                            type="submit"
-                            value="save"
-                            disabled={form.formState.isSubmitting}
-                            variant="outline"
-                            onClick={() => setSubmitAction('save')}
-                        >
-                            <Save />
-                            Save for later
-                        </Button>
-                        <Button
-                            type="submit"
-                            value="proceed"
-                            disabled={form.formState.isSubmitting}
-                            onClick={() => setSubmitAction('proceed')}
-                        >
+                        <Button type="submit" disabled={form.formState.isSubmitting}>
                             <PackageCheck />
                             Proceed to service selection
                         </Button>
