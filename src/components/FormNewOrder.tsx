@@ -69,14 +69,7 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
     })
 
     async function handleSubmit(data: FormOrderData) {
-        try {
-            const order = await saveOrderDraft(data)
-
-            // TODO: Replace this when you have the service-selection route
-            console.log('Created order:', order)
-        } catch (error) {
-            console.error('Failed to save order:', error)
-        }
+        console.log('order submited!', data)
     }
 
     return (
