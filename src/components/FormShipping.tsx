@@ -5,10 +5,10 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 
-import type { FormOrderData } from '@/lib/schemas/order'
+import { orderSchema, type Order } from '@/lib/schemas/order'
 
 export function FormShipping() {
-    const { control } = useFormContext<FormOrderData>()
+    const { control } = useFormContext<Order>()
 
     return (
         <>

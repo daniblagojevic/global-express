@@ -15,7 +15,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 
-import type { FormOrderData } from '@/lib/schemas/order'
+import { orderSchema, type Order } from '@/lib/schemas/order'
 
 import { format, parseISO } from 'date-fns'
 import { Button } from '@/components/ui/button'
@@ -29,7 +29,7 @@ const shipmentTypes = [
 ] as const
 
 export function FormShipment() {
-    const { control } = useFormContext<FormOrderData>()
+    const { control } = useFormContext<Order>()
 
     return (
         <>

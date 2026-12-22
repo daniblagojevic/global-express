@@ -4,13 +4,13 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 
-import type { FormOrderData } from '@/lib/schemas/order'
+import { orderSchema, type Order } from '@/lib/schemas/order'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
 export function FormPackages() {
-    const { control } = useFormContext<FormOrderData>()
+    const { control } = useFormContext<Order>()
     const { fields, append, remove } = useFieldArray({
         control,
         name: 'items',

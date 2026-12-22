@@ -46,4 +46,4 @@ export const orderSchema = z.object({
         .min(1, 'Add at least one package.'),
 })
 
-export type FormOrderData = z.infer<typeof orderSchema>
+export type Order = z.infer<typeof orderSchema>

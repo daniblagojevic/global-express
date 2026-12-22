@@ -6,17 +6,14 @@ import { FormShipment } from '@/components/FormShipment'
 import { FormPackages } from '@/components/FormPackages'
 
 import { Button } from '@/components/ui/button'
-import { Save, PackageCheck } from 'lucide-react'
+import { PackageCheck } from 'lucide-react'
 
 import { FormProvider, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { orderSchema, type FormOrderData } from '@/lib/schemas/order'
+import { orderSchema, type Order } from '@/lib/schemas/order'
 
 import type { User } from '@/payload-types'
-import { saveOrderDraft } from '@/actions/order'
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 
 interface FormNewOrderProps {
     user: Pick<User, 'email' | 'firstName' | 'lastName' | 'billingAddress'>
@@ -25,9 +22,7 @@ interface FormNewOrderProps {
 export function FormNewOrder({ user }: FormNewOrderProps) {
     const address = user.billingAddress
 
-    const router = useRouter()
-
-    const form = useForm<FormOrderData>({
+    const form = useForm<Order>({
         resolver: zodResolver(orderSchema),
         defaultValues: {
             shippingAddress: {
@@ -68,7 +63,7 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
         },
     })
 
-    async function handleSubmit(data: FormOrderData) {
+    async function handleSubmit(data: Order) {
         console.log('order submited!', data)
     }
 
