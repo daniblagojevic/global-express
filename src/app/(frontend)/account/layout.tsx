@@ -1,24 +1,20 @@
 import React from 'react'
 
 import { AppSidebar } from '@/components/app-sidebar'
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+
+import { ShoppingCart } from 'lucide-react'
 
 import { headers as getHeaders } from 'next/headers.js'
 import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+
+import { CartButton } from '@/components/CartButton'
 
 export default async function AccountLayout(props: { children: React.ReactNode }) {
     const { children } = props
@@ -64,7 +60,7 @@ export default async function AccountLayout(props: { children: React.ReactNode }
                 }
             />
             <SidebarInset>
-                <header className="flex h-16 shrink-0 items-center gap-2">
+                <header className="flex h-16 shrink-0 items-center gap-2 px-4">
                     <div className="flex items-center gap-2 px-4">
                         <SidebarTrigger className="-ml-1" />
                         <Separator
@@ -72,6 +68,9 @@ export default async function AccountLayout(props: { children: React.ReactNode }
                             className="mr-2 data-vertical:h-4 data-vertical:self-auto"
                         />
                         <Breadcrumbs />
+                    </div>
+                    <div className="ms-auto">
+                        <CartButton />
                     </div>
                 </header>
                 <div className="p-4 pt-0">{children}</div>
