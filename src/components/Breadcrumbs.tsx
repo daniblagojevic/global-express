@@ -15,7 +15,7 @@ import {
 const labels: Record<string, string> = {
     account: 'Account',
     orders: 'Orders',
-    'new-order': 'New order',
+    new: 'New order',
 }
 
 export function Breadcrumbs() {

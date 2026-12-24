@@ -37,7 +37,7 @@ const data = {
     navMain: [
         {
             title: 'New order',
-            url: '/account/new-order',
+            url: '/account/orders/new',
             icon: <TerminalSquareIcon />,
         },
         {
