@@ -15,12 +15,17 @@ import { orderSchema, type Order } from '@/lib/schemas/order'
 
 import type { User } from '@/payload-types'
 
-interface FormNewOrderProps {
+import { useOrderStore } from '@/store/order'
+import { useEffect } from 'react'
+
+interface OrderProps {
     user: Pick<User, 'email' | 'firstName' | 'lastName' | 'billingAddress'>
 }
 
-export function FormNewOrder({ user }: FormNewOrderProps) {
+export function FormNewOrder({ user }: OrderProps) {
     const address = user.billingAddress
+
+    const setOrder = useOrderStore((s) => s.setOrder)
 
     const form = useForm<Order>({
         resolver: zodResolver(orderSchema),
@@ -64,8 +69,25 @@ export function FormNewOrder({ user }: FormNewOrderProps) {
     })
 
     async function handleSubmit(data: Order) {
-        console.log('order submited!', data)
+        //console.log('order submited!', data)
+        setOrder(data) // saved to localStorage by persist
     }
+
+    useEffect(() => {
+        // 1. restore what was saved
+        const { order } = useOrderStore.getState()
+
+        console.log('test!', order)
+        if (order) {
+            form.reset(order)
+        }
+
+        // 2. then save every change (returns the unsubscribe function)
+        return form.subscribe({
+            formState: { values: true },
+            callback: ({ values }) => setOrder(values),
+        })
+    }, [form, setOrder])
 
     return (
         <>
