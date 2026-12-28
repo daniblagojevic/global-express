@@ -27,7 +27,8 @@ export function CartButton() {
 
     const pathname = usePathname()
 
-    if (pathname === '/account/orders/new') return null
+    if (pathname === '/account/orders/new' || pathname === '/account/orders/new/checkout')
+        return null
 
     return (
         <>
@@ -50,7 +51,7 @@ export function CartButton() {
                             <div className="mt-2">
                                 <Button
                                     className="w-full mb-1"
-                                    render={<Link href="/orders/new" />}
+                                    render={<Link href="/account/orders/new" />}
                                     nativeButton={false}
                                 >
                                     Complete your order
