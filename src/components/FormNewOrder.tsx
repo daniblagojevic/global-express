@@ -18,11 +18,15 @@ import type { User } from '@/payload-types'
 import { useOrderStore } from '@/store/order'
 import { useEffect } from 'react'
 
+import { useRouter } from 'next/navigation'
+
 interface OrderProps {
     user: Pick<User, 'email' | 'firstName' | 'lastName' | 'billingAddress'>
 }
 
 export function FormNewOrder({ user }: OrderProps) {
+    const router = useRouter()
+
     const address = user.billingAddress
 
     const setOrder = useOrderStore((s) => s.setOrder)
@@ -71,13 +75,13 @@ export function FormNewOrder({ user }: OrderProps) {
     async function handleSubmit(data: Order) {
         //console.log('order submited!', data)
         setOrder(data) // saved to localStorage by persist
+        router.push('/account/orders/new/checkout')
     }
 
     useEffect(() => {
         // 1. restore what was saved
         const { order } = useOrderStore.getState()
 
-        console.log('test!', order)
         if (order) {
             form.reset(order)
         }
