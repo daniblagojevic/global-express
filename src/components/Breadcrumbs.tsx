@@ -16,6 +16,7 @@ const labels: Record<string, string> = {
     account: 'Account',
     orders: 'Orders',
     new: 'New order',
+    checkout: 'Checkout',
 }
 
 export function Breadcrumbs() {
