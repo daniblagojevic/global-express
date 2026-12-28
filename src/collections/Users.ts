@@ -1,5 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
+import { countries } from '@/lib/countries'
+
 const addressFields = (): Field[] => [
     { name: 'phone', type: 'text', required: true },
     { name: 'address1', type: 'text', required: true },
@@ -7,7 +9,12 @@ const addressFields = (): Field[] => [
     { name: 'city', type: 'text', required: true },
     { name: 'postcode', type: 'text', required: true },
     { name: 'region', type: 'text' },
-    { name: 'country', type: 'text', required: true },
+    {
+        name: 'country',
+        type: 'select',
+        required: true,
+        options: countries.map((c) => ({ label: c.label, value: c.value })),
+    },
 ]
 
 export const Users: CollectionConfig = {

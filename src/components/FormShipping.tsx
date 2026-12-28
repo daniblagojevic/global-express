@@ -1,6 +1,15 @@
 'use client'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { countries } from '@/lib/countries'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -214,13 +223,31 @@ export function FormShipping() {
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid} className="col-span-3">
                                     <FieldLabel htmlFor="shipping-country">Country</FieldLabel>
-                                    <Input
-                                        {...field}
-                                        id="shipping-country"
-                                        aria-invalid={fieldState.invalid}
-                                        autoComplete="country"
-                                        value={field.value}
-                                    />
+                                    <Select
+                                        items={countries}
+                                        value={field.value || null}
+                                        onValueChange={(value) => field.onChange(value ?? '')}
+                                    >
+                                        <SelectTrigger
+                                            id="shipping-country"
+                                            aria-invalid={fieldState.invalid}
+                                            className="w-full"
+                                        >
+                                            <SelectValue placeholder="Select a country" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectGroup>
+                                                {countries.map((country) => (
+                                                    <SelectItem
+                                                        key={country.value}
+                                                        value={country.value}
+                                                    >
+                                                        {country.label}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectGroup>
+                                        </SelectContent>
+                                    </Select>
                                     {fieldState.invalid && (
                                         <FieldError errors={[fieldState.error]} />
                                     )}

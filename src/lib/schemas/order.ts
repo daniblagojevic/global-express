@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+import { countries, type CountryCode } from '@/lib/countries'
+
+const countryCodes = countries.map((c) => c.value) as [CountryCode, ...CountryCode[]]
+
 export const shippingSchema = z.object({
     firstName: z.string().trim().min(1, 'Enter a first name.').max(100),
     lastName: z.string().trim().min(1, 'Enter a last name.').max(100),
@@ -11,7 +15,7 @@ export const shippingSchema = z.object({
     city: z.string().trim().min(1, 'Enter a city.').max(100),
     postcode: z.string().trim().min(1, 'Enter a postal code.').max(30),
     region: z.string().trim().max(100),
-    country: z.string().trim().min(1, 'Enter a country.').max(100),
+    country: z.enum(countryCodes, { error: 'Select a country.' }),
 })
 
 export const pickupSchema = z.object({
@@ -25,7 +29,7 @@ export const pickupSchema = z.object({
     city: z.string().trim().min(1, 'Enter a city.').max(100),
     postcode: z.string().trim().min(1, 'Enter a postal code.').max(30),
     region: z.string().trim().max(100),
-    country: z.string().trim().min(1, 'Enter a country.').max(100),
+    country: z.enum(countryCodes, { error: 'Select a country.' }),
 })
 
 export const orderSchema = z.object({

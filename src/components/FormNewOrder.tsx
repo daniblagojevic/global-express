@@ -45,7 +45,7 @@ export function FormNewOrder({ user }: OrderProps) {
                 city: '',
                 postcode: '',
                 region: '',
-                country: '',
+                //country: '',
             },
             pickupAddress: {
                 firstName: user.firstName,
