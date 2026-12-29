@@ -119,6 +119,7 @@ export const countries = [
     { label: 'Kiribati', value: 'KI' },
     { label: "Korea, Democratic People's Republic of", value: 'KP' },
     { label: 'Korea, Republic of', value: 'KR' },
+    { label: 'Kosovo', value: 'XK' },
     { label: 'Kuwait', value: 'KW' },
     { label: 'Kyrgyzstan', value: 'KG' },
     { label: "Lao People's Democratic Republic", value: 'LA' },
