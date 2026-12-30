@@ -26,7 +26,7 @@ export const zones: ShippingZone[] = [
         methods: [
             {
                 type: 'economy',
-                title: 'Economy',
+                title: 'Economy - AT',
                 enabled: true,
                 transitDuration: '1-2',
                 cost: {
