@@ -29,13 +29,13 @@ export function Checkout() {
         if (hydrated && !order) router.replace('/account/orders/new/')
     }, [hydrated, order, router])
 
-    if (!hydrated || !order) return null
-
     const { zone, totalWeight, options } = useMemo(
         () =>
             order ? getShippingOptions(order) : { zone: undefined, totalWeight: 0, options: [] },
         [order],
     )
+
+    if (!hydrated || !order) return null
 
     const countryLabel =
         countries.find((c) => c.value === order.shippingAddress.country)?.label ??
@@ -55,7 +55,7 @@ export function Checkout() {
             <div className="grid grid-cols-2 gap-4">
                 <div>
                     {options.length === 0 ? (
-                        <Alert variant="destructive">
+                        <Alert>
                             <AlertCircleIcon />
                             <AlertTitle>No shipping methods available</AlertTitle>
                             <AlertDescription>
