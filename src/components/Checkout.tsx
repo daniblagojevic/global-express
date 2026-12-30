@@ -1,16 +1,14 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { useState, useEffect, useMemo } from 'react'
+import { Label } from '@/components/ui/label'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { AlertCircleIcon, Check } from 'lucide-react'
+import { useOrderStore } from '@/store/order'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Check } from 'lucide-react'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Label } from '@/components/ui/label'
-import { useOrderStore } from '@/store/order'
 import { getShippingOptions } from '@/lib/shipping'
-
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { AlertCircleIcon } from 'lucide-react'
 import { countries } from '@/lib/countries'
 
 export function Checkout() {
@@ -29,9 +27,8 @@ export function Checkout() {
         if (hydrated && !order) router.replace('/account/orders/new/')
     }, [hydrated, order, router])
 
-    const { zone, totalWeight, options } = useMemo(
-        () =>
-            order ? getShippingOptions(order) : { zone: undefined, totalWeight: 0, options: [] },
+    const { zone, options } = useMemo(
+        () => (order ? getShippingOptions(order) : { zone: undefined, options: [] }),
         [order],
     )
 
@@ -41,13 +38,10 @@ export function Checkout() {
         countries.find((c) => c.value === order.shippingAddress.country)?.label ??
         order.shippingAddress.country
 
-    // Keep selection valid even when a zone only offers one method (e.g. EU 2 -> express only)
     const activeValue = options.some((o) => o.type === selected)
         ? selected
         : (options[0]?.type ?? '')
     const selectedOption = options.find((o) => o.type === activeValue)
-
-    const hasValidWeight = Number.isFinite(totalWeight) && totalWeight > 0
 
     return (
         <>
@@ -61,9 +55,8 @@ export function Checkout() {
                             <AlertDescription>
                                 {!zone
                                     ? `We don't currently offer shipping to ${countryLabel || 'the selected country'}.`
-                                    : !hasValidWeight
-                                      ? 'Please enter valid package weights to see available shipping methods.'
-                                      : `No shipping method supports a total weight of ${totalWeight} kg for ${zone.name}.`}{' '}
+                                    : options.length === 0 &&
+                                      `No shipping method supports this shipment for ${zone.name}.`}{' '}
                                 <Link href="/account/orders/new">Edit order</Link>
                             </AlertDescription>
                         </Alert>
@@ -86,17 +79,20 @@ export function Checkout() {
                                                 : 'border-border hover:bg-muted'
                                         }`}
                                     >
+                                        {/* Visually hidden, still keyboard and screen reader accessible */}
                                         <RadioGroupItem
                                             id={option.type}
                                             value={option.type}
                                             className="sr-only"
                                         />
+
                                         {isSelected && (
                                             <Check
                                                 className="absolute right-3 top-3 h-4 w-4 text-primary"
                                                 aria-hidden
                                             />
                                         )}
+
                                         <span className="text-base font-semibold">
                                             {option.title}
                                         </span>
@@ -112,12 +108,9 @@ export function Checkout() {
                         </RadioGroup>
                     )}
                 </div>
-
                 <div>
                     <h3 className="font-semibold">Order review</h3>
-                    <p className="text-sm text-muted-foreground">
-                        {zone?.name ?? order.shippingAddress.country} · {totalWeight} kg
-                    </p>
+                    <p className="text-sm text-muted-foreground">{zone?.name ?? countryLabel}</p>
                     {selectedOption && (
                         <p className="mt-2 text-sm">
                             {selectedOption.title}: €{selectedOption.price.toFixed(2)}
