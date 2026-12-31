@@ -9,7 +9,8 @@ import { useOrderStore } from '@/store/order'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getShippingOptions } from '@/lib/shipping'
-import { countries } from '@/lib/countries'
+import { OrderReview } from '@/components/OrderReview'
+import { getCountryLabel } from '@/lib/utils'
 
 export function Checkout() {
     const [hydrated, setHydrated] = useState(false)
@@ -34,9 +35,7 @@ export function Checkout() {
 
     if (!hydrated || !order) return null
 
-    const countryLabel =
-        countries.find((c) => c.value === order.shippingAddress.country)?.label ??
-        order.shippingAddress.country
+    const countryLabel = getCountryLabel(order.shippingAddress.country)
 
     const activeValue = options.some((o) => o.type === selected)
         ? selected
@@ -109,13 +108,7 @@ export function Checkout() {
                     )}
                 </div>
                 <div>
-                    <h3 className="font-semibold">Order review</h3>
-                    <p className="text-sm text-muted-foreground">{zone?.name ?? countryLabel}</p>
-                    {selectedOption && (
-                        <p className="mt-2 text-sm">
-                            {selectedOption.title}: €{selectedOption.price.toFixed(2)}
-                        </p>
-                    )}
+                    <OrderReview order={order} zone={zone} selectedOption={selectedOption} />
                 </div>
             </div>
         </>
